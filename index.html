@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Campus dashboard: report cleanliness issues, vote for green ideas and see our green campus.">
+    <title>Clean Campus Dashboard and Green Audit Suggestion Box</title>
+    
+    <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, Helvetica, sans-serif; background-color: #F3F8F1; color: #14281D; margin: 0; }
+    main { width: 90%; margin: 0 auto; }
+    footer { text-align: center; padding: 20px; color: #2F4A3A; }
+
+/* ---------- Achievements photo animation in header ---------- */
+    .award-box {
+      width: 90%;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .award-photo {
+    width: 65%;
+    border: 2px solid #C9DBCF;
+    border-radius: 14px;
+    transition: width 0.4s ease-in-out, border-color 0.4s ease-in-out;
+  }
+
+    .award-photo:hover {
+    width: 100%;
+    border: 3px solid #1F5C3A;
+  }
+
+    /* ---------- Compact Jump Navigation ---------- */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .quick-nav {
+    display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.quick-nav a {
+  background-color: #1F5C3A;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 2px solid #1F5C3A;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.quick-nav a:hover {
+  background-color: #D5F0DC;
+  color: #1F5C3A;
+}
+
+/* ---------- Photo banners (background images) ---------- */
+/* Put your photos in a folder called images. The colour shows until the photo loads. */
+.hero { background-color: #A9C9B1; background-image: url("https://www.lpu.in/lpu-assets/images/virtual-background/hd/lpu-campus-18.jpg"); background-size: cover; padding: 40px 5%; }
+.band { background-color: #A9C9B1; background-image: url("https://www.lpu.in/images/homepage/campus-experience/360degree-view.webp"); background-size: cover; padding: 30px 5%; }
+.textbox { background-color: #1F5C3A; color: white; padding: 20px; border-radius: 16px; width: 90%; }
+.textbox h1, .textbox h2 { margin: 0 0 8px 0; color: white; }
+.textbox p { margin: 0; line-height: 1.5; }
+.award { background-color: #FDE9B8; color: #7A3E06; font-weight: bold; padding: 4px 12px; border-radius: 20px; }
+
+/* ---------- Dashboard numbers ---------- */
+.stats { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+.stat { width: 200px; padding: 16px; background-color: white; border: 2px solid #C9DBCF; border-radius: 14px; transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out; }
+.stat:hover { background-color: #D5F0DC; border-color: #1F5C3A; }
+.stat b { display: block; font-size: 32px; color: #1F5C3A; }
+
+/* ---------- Panels and form fields ---------- */
+section { background-color: white; border: 1px solid #C9DBCF; border-radius: 16px; padding: 24px; margin: 24px 0; }
+h2 { margin-top: 0; color: #1F5C3A; }
+label { font-weight: bold; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid #7C9A87; border-radius: 8px; font-size: 16px; margin: 6px 0 14px 0; transition: border-color 0.3s ease-in-out; }
+input:focus, select:focus, textarea:focus { border: 2px solid #1F5C3A; }
+input[type=radio] { width: auto; margin: 0 10px 0 0; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; }
+.field { width: 180px; }
+.issues { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 14px 0; }
+.issue { display: flex; align-items: center; width: 220px; padding: 12px; border: 2px solid #7C9A87; border-radius: 10px; transition: background-color 0.3s ease-in-out; }
+.issue:hover { background-color: #EAF5EC; }
+.issue label { font-weight: normal; }
+
+/* ---------- Priority badges ---------- */
+.badge { padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+.High { background-color: #9B1C1C; color: white; }
+.Medium { background-color: #FDE9B8; color: #7A3E06; }
+.Normal { background-color: #D5F0DC; color: #17502E; }
+
+/* ---------- Buttons and messages ---------- */
+button { background-color: #1F5C3A; color: white; border: none; border-radius: 10px; padding: 12px 24px; font-size: 16px; font-weight: bold; transition: background-color 0.3s ease-in-out; }
+button:hover { background-color: #123D26; }
+button.done, button.done:hover { background-color: #D5F0DC; color: #17502E; }
+.error { color: #9B1C1C; font-weight: bold; }
+.ok { color: #17502E; font-weight: bold; }
+
+/* ---------- Chart, reports and idea cards ---------- */
+.barRow { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.barRow span { width: 130px; }
+.track { flex-grow: 1; height: 16px; background-color: #E3EDE6; border-radius: 8px; }
+.fill { height: 16px; border-radius: 8px; }
+.report { border-bottom: 1px solid #C9DBCF; padding: 10px 0; line-height: 1.6; }
+.cards { display: flex; flex-wrap: wrap; gap: 16px; }
+.card { width: 300px; padding: 16px; background-color: #F8FBF7; border: 2px solid #C9DBCF; border-radius: 14px; transition: border-color 0.3s ease-in-out, background-color 0.3s ease-in-out; }
+.card:hover { border-color: #1F5C3A; background-color: #EAF5EC; }
+.card h3 { margin: 10px 0 6px 0; }
+.card p { margin: 0 0 12px 0; line-height: 1.5; }
+.theme { background-color: #D5F0DC; color: #17502E; padding: 3px 10px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+
+/* ---------- Gallery and video ---------- */
+.gallery { display: flex; flex-wrap: wrap; gap: 16px; }
+figure { margin: 0; width: 300px; padding: 8px; background-color: #F8FBF7; border: 2px solid #C9DBCF; border-radius: 14px; transition: border-color 0.3s ease-in-out, background-color 0.3s ease-in-out; }
+figure:hover { border-color: #1F5C3A; background-color: #EAF5EC; }
+figure img { border-radius: 8px; background-color: #D5E3DA; }
+figcaption { padding: 8px 4px 0 4px; font-weight: bold; }
+video { width: 100%; margin-top: 16px; border-radius: 12px; background-color: #14281D; }
+</style>
+</head>
+
+<body>
+<!-- Banner with a college photo behind it (images/campus-bg.jpg) -->
+<header class="hero">
+  <div class="textbox">
+    <h1>College Clean Campus and Green Audit Dashboard</h1>
+    <p>Report a problem, share a green idea and watch our campus get cleaner.</p>
+    <!-- Replace the text above with the exact ranking and year -->
+  </div>
+</header>
+
+<main>
+
+  <!-- PART 1: Quick cleanliness report -->
+    <!-- Put your animated achievement image right here! -->
+  <div class="award-box">
+    <img src="Awards.jpeg" alt="LPU Sustainability Achievements 2026" class="award-photo">
+  </div>
+  <!-- Compact Jump-Links Strip -->
+  <nav class="quick-nav">
+    <a href="#report">Report an issue</a>
+    <a href="#ideas">Green ideas</a>
+  </nav>
+
+  <section id = "report">
+    <h2>Quick cleanliness report</h2>
+    <p>Spot a problem on campus? Report it in under a minute.</p>
+
+    <div class="row">
+      <div class="field">
+        <label for="block">Block</label>
+        <select id="block">
+          <option value="">--Choose block--</option>
+          <option value="Block 25">Block 25</option>
+          <option value="Block 26">Block 26</option>
+          <option value="Block 27">Block 27</option>
+          <option value="Block 28">Block 28</option>
+          <option value="Block 29">Block 29</option>
+          <option value="Block 30">Block 30</option>
+          <option value="Block 31">Block 31</option>
+          <option value="Block 32">Block 32</option>
+          <option value="Block 33">Block 33</option>
+          <option value="Block 34">Block 34</option>
+          <option value="Block 35">Block 35</option>
+          <option value="Block 36">Block 36</option>
+          <option value="Block 37">Block 37</option>
+          <option value="Block 38">Block 38</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="floor">Floor</label>
+        <select id="floor">
+          <option value="">--Choose floor--</option>
+          <option value="Ground floor">Ground floor</option>
+          <option value="1st floor">1st floor</option>
+          <option value="2nd floor">2nd floor</option>
+          <option value="3rd floor">3rd floor</option>
+          <option value="4th floor">4th floor</option>
+          <option value="5th floor">5th floor</option>
+          <option value="6th floor">6th floor</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="area">Washroom or ground</label>
+        <select id="area">
+          <option value="">--Choose area--</option>
+          <option value="Washroom">Washroom</option>
+          <option value="Ground">Ground</option>
+        </select>
+      </div>
+    </div>
+
+    <p><b>Issue category</b></p>
+    <div class="issues">
+      <div class="issue"><input type="radio" id="i1" name="issue" onclick="chooseIssue('Garbage Overflow')"><label for="i1">Garbage Overflow</label></div>
+      <div class="issue"><input type="radio" id="i2" name="issue" onclick="chooseIssue('Water Leak')"><label for="i2">Water Leak</label></div>
+      <div class="issue"><input type="radio" id="i3" name="issue" onclick="chooseIssue('Dirty Washroom')"><label for="i3">Dirty Washroom</label></div>
+      <div class="issue"><input type="radio" id="i4" name="issue" onclick="chooseIssue('Lights Left On')"><label for="i4">Lights Left On</label></div>
+    </div>
+
+    <p id="priorityBox">Choose an issue to see its housekeeping priority.</p>
+
+    <label for="note">Extra details (optional)</label>
+    <textarea id="note" rows="3" placeholder="Example: the tap is leaking near the third sink"></textarea>
+
+    <label for="photo">Photo evidence (optional)</label>
+    <input type="file" id="photo" onchange="photoChosen()">
+    <p id="photoMsg"></p>
+
+    <button onclick="submitReport()">Send report</button>
+    <p id="reportMsg"></p>
+  </section>
+
+  <!-- Report overview: chart and recent reports -->
+  <section>
+    <h2>Report overview</h2>
+    <div id="chart"></div>
+    <h3>Recent reports</h3>
+    <div id="reportList"></div>
+  </section>
+
+  <!-- Report overview: chart and recent reports -->
+  <section>
+    <h2>Report overview</h2>
+    <div id="chart"></div>
+    <h3>Recent reports</h3>
+    <div id="reportList"></div>
+  </section>
+
+  <!-- Reports summary (placed right before Green campus ideas) -->
+  <div class="stats">
+    <div class="stat"><b id="statReports">0</b>Reports sent</div>
+    <div class="stat"><b id="statHigh">0</b>High priority</div>
+  </div>
+
+  <!-- PART 2: Green campus ideas board -->
+  <section id = "ideas">
+    <h2>Green campus ideas</h2>
+    <p>Share an eco-friendly idea and upvote the ones you want to see on campus.</p>
+
+    <label for="ideaTitle">Idea title</label>
+    <input type="text" id="ideaTitle" placeholder="Example: Plant-a-sapling nameplates">
+
+    <label for="ideaTheme">Theme</label>
+    <select id="ideaTheme">
+      <option value="Energy">Energy</option>
+      <option value="Waste">Waste</option>
+      <option value="Water saving">Water saving</option>
+      <option value="Reuse">Reuse</option>
+      <option value="Wildlife">Wildlife</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="ideaText">Describe your idea</label>
+    <textarea id="ideaText" rows="3" placeholder="How would it work and who would benefit?"></textarea>
+
+    <button onclick="addIdea()">Post idea</button>
+    <p id="ideaMsg"></p>
+
+    <h3>Ideas ranked by votes</h3>
+    <div id="ideaList" class="cards"></div>
+  </section>
+
+<h3>Ideas ranked by votes</h3>
+    <div id="ideaList" class="cards"></div>
+  </section>
+
+  <!-- Put it RIGHT HERE, BEFORE </main> -->
+  <div class="stats">
+    <div class="stat"><b id="statIdeas">0</b>Green ideas</div>
+    <div class="stat"><b id="statVotes">0</b>Total votes</div>
+  </div>
+</main>
+
+<!-- Second photo banner (images/campus-bg2.jpg) -->
+<div class="band">
+  <div class="textbox">
+    <h2>Our green campus</h2>
+    <p>A look at the greenery and cleanliness we are proud of.</p>
+  </div>
+</div>
+
+<main>
+  <!-- Your own campus photos go in the images folder with these names -->
+  <section>
+    <h2>Campus gallery</h2>
+    <div class="gallery">
+      <figure><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr_RznvwWkGCL0Ixin9Xdc9ZHEgdMj9hgOlcvP1EoS0FweP0Wg-YxM-_SS&s=10" alt="Campus greenery" width="284" height="190"><figcaption>Green walkway</figcaption></figure>
+      <figure><img src="https://www.lpu.in/lpu-assets/images/about-lpu/infrastructure/small/floral-wonderland.webp" alt="Campus garden" width="284" height="190"><figcaption>Campus garden</figcaption></figure>
+      <figure><img src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2KUsG1FzgZ1gP5TyRe7NYRF46Hwh3eoHuX43O3P_P_OO25-X6E_42ZwuP&s=10" alt="Clean campus building" width="284" height="190"><figcaption>Clean blocks</figcaption></figure>
+      <figure><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiFPA-18SpX2N6sXyDyPV4G-ikLZ1pSXV_Zhz2so3pdZ0vzqiAh8sm8vo&s=10" alt="Open ground" width="284" height="190"><figcaption>Open grounds</figcaption></figure>
+    </div>
+    <!-- Edit the captions to match your photos -->
+  </section>
+
+  <section>
+    <h2>Campus greenery video</h2>
+    <video controls muted>
+      <source src="lpugreenery.mp4" type="video/mp4">
+      Your browser does not support video.
+    </video>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 College Clean Campus and Green Audit Committee</p>
+</footer>
+
+<script>
+/* ---------- Data ---------- */
+let chosenIssue = "";    // issue picked with the radio buttons
+let categories = ["Garbage Overflow", "Water Leak", "Dirty Washroom", "Lights Left On"];
+
+// sample reports so the dashboard is not empty (delete them if you like)
+let reports = [
+  { block: "Block B", floor: "Ground floor", area: "Ground", category: "Garbage Overflow", priority: "Medium", note: "", hasPhoto: false },
+  { block: "Block A", floor: "1st floor", area: "Washroom", category: "Dirty Washroom", priority: "High", note: "", hasPhoto: true },
+  { block: "Block C", floor: "3rd floor", area: "Washroom", category: "Lights Left On", priority: "Normal", note: "", hasPhoto: false }
+];
+
+// each idea is an object inside the ideas array
+let ideas = [
+  { title: "Switch-off monitors", text: "One student per floor checks lights and fans after the last class.", theme: "Energy", votes: 42, voted: false },
+  { title: "Handwash water for plants", text: "Collect water from washbasins in a tank to water the gardens.", theme: "Water saving", votes: 37, voted: false },
+  { title: "Notebook swap shelf", text: "Leave used notebooks and stationery for juniors to reuse.", theme: "Reuse", votes: 29, voted: false },
+  { title: "Sapling nameplates", text: "Every student adopts a sapling and looks after it for a year.", theme: "Wildlife", votes: 24, voted: false },
+  { title: "Bird water bowls and nest boxes", text: "Place water bowls and nest boxes on trees and balconies.", theme: "Wildlife", votes: 18, voted: false },
+  { title: "Motion-sensor washroom lights", text: "Lights turn on only when someone is inside.", theme: "Energy", votes: 11, voted: false }
+];
+
+/* ---------- Dashboard numbers ---------- */
+function updateStats() {
+  let high = 0;
+  for (let i = 0; i < reports.length; i++) {
+    if (reports[i].priority === "High") {
+      high += 1;
+    }
+  }
+  let votes = 0;
+  for (let i = 0; i < ideas.length; i++) {
+    votes += ideas[i].votes;
+  }
+  document.getElementById("statReports").innerHTML = reports.length;
+  document.getElementById("statHigh").innerHTML = high;
+  document.getElementById("statIdeas").innerHTML = ideas.length;
+  document.getElementById("statVotes").innerHTML = votes;
+}
+
+/* ---------- PART 1: Report form ---------- */
+
+// Decide the priority from the issue category
+function getPriority(category) {
+  if (category === "Water Leak" || category === "Dirty Washroom") {
+    return "High";
+  } else if (category === "Garbage Overflow") {
+    return "Medium";
+  } else {
+    return "Normal";
+  }
+}
+
+// Coloured badge: the class name (High, Medium, Normal) picks the colour in CSS
+function badgeHTML(priority) {
+  return `<span class="badge ${priority}">${priority} priority</span>`;
+}
+
+// Runs when a radio button is clicked
+function chooseIssue(category) {
+  chosenIssue = category;
+  document.getElementById("priorityBox").innerHTML = "Housekeeping priority: " + badgeHTML(getPriority(category));
+}
+
+// Runs when a photo is chosen
+function photoChosen() {
+  document.getElementById("photoMsg").innerHTML = "Photo selected.";
+}
+
+// Runs when the Send report button is clicked
+function submitReport() {
+  let block = document.getElementById("block").value;
+  let floor = document.getElementById("floor").value;
+  let area = document.getElementById("area").value;
+  let note = document.getElementById("note").value.trim();
+  let photo = document.getElementById("photo").value;
+  let msg = document.getElementById("reportMsg");
+
+  if (block === "" || floor === "" || area === "" || chosenIssue === "") {
+    msg.innerHTML = '<span class="error">Choose a block, floor, area and issue category before sending.</span>';
+  } else {
+    reports.unshift({ block: block, floor: floor, area: area, category: chosenIssue, priority: getPriority(chosenIssue), note: note, hasPhoto: photo.length > 0 });
+    showReports();
+    updateStats();
+    msg.innerHTML = '<span class="ok">Report sent. It is now in the report overview.</span>';
+    document.getElementById("note").value = "";
+    document.getElementById("photo").value = "";
+    document.getElementById("photoMsg").innerHTML = "";
+  }
+}
+
+// Show the bar chart and the 5 newest reports
+function showReports() {
+  let chart = "";
+  for (let c = 0; c < categories.length; c++) {
+    let count = 0;
+    for (let i = 0; i < reports.length; i++) {
+      if (reports[i].category === categories[c]) {
+        count += 1;
+      }
+    }
+    let percent = 0;
+    if (reports.length > 0) {
+      percent = (count / reports.length) * 100;
+    }
+    chart += `<div class="barRow"><span>${categories[c]}</span><div class="track"><div class="fill ${getPriority(categories[c])}" style="width:${percent}%"></div></div><b>${count}</b></div>`;
+  }
+  document.getElementById("chart").innerHTML = chart;
+
+  let html = "";
+  let latest = reports.slice(0, 5);
+  for (let i = 0; i < latest.length; i++) {
+    let r = latest[i];
+    html += `<div class="report"><b>${r.block}, ${r.floor}, ${r.area}</b>: ${r.category} ${badgeHTML(r.priority)}`;
+    if (r.hasPhoto === true) {
+      html += " (photo attached)";
+    }
+    if (r.note !== "") {
+      html += `<br>${r.note}`;
+    }
+    html += "</div>";
+  }
+  document.getElementById("reportList").innerHTML = html;
+}
+
+/* ---------- PART 2: Green ideas board ---------- */
+
+// Sort ideas so the most voted idea comes first
+function sortIdeas() {
+  for (let i = 0; i < ideas.length; i++) {
+    for (let j = 0; j < ideas.length - 1 - i; j++) {
+      if (ideas[j].votes < ideas[j + 1].votes) {
+        let temp = ideas[j];
+        ideas[j] = ideas[j + 1];
+        ideas[j + 1] = temp;
+      }
+    }
+  }
+}
+
+// Show every idea as a card with an upvote button
+function showIdeas() {
+  let html = "";
+  for (let i = 0; i < ideas.length; i++) {
+    let idea = ideas[i];
+    let button = `<button onclick="upvote(${i})">Upvote (${idea.votes})</button>`;
+    if (idea.voted === true) {
+      button = `<button class="done" onclick="upvote(${i})">Voted (${idea.votes})</button>`;
+    }
+    html += `<article class="card"><span class="theme">${idea.theme}</span><h3>#${i + 1} ${idea.title}</h3><p>${idea.text}</p>${button}</article>`;
+  }
+  document.getElementById("ideaList").innerHTML = html;
+}
+
+// Runs when Post idea is clicked
+function addIdea() {
+  let title = document.getElementById("ideaTitle").value.trim();
+  let theme = document.getElementById("ideaTheme").value;
+  let text = document.getElementById("ideaText").value.trim();
+  let msg = document.getElementById("ideaMsg");
+
+  if (title.length === 0 || text.length === 0) {
+    msg.innerHTML = '<span class="error">Enter an idea title and a short description.</span>';
+  } else {
+    ideas.push({ title: title, text: text, theme: theme, votes: 0, voted: false });
+    sortIdeas();
+    showIdeas();
+    updateStats();
+    msg.innerHTML = '<span class="ok">Idea posted to the board.</span>';
+    document.getElementById("ideaTitle").value = "";
+    document.getElementById("ideaText").value = "";
+  }
+}
+
+// Runs when an Upvote button is clicked (one vote per idea)
+function upvote(i) {
+  if (ideas[i].voted === false) {
+    ideas[i].votes += 1;
+    ideas[i].voted = true;
+  }
+  sortIdeas();
+  showIdeas();
+  updateStats();
+}
+
+// Fill the dashboard when the page opens
+showReports();
+showIdeas();
+updateStats();
+</script>
+</body>
+</html>
