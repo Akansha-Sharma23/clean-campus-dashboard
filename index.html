@@ -37,210 +37,208 @@
     }
 
     .quick-nav {
-    display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin: 18px 0;
-}
-
-.quick-nav a {
-  background-color: #1F5C3A;
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: bold;
-  padding: 8px 18px;
-  border-radius: 20px;
-  border: 2px solid #1F5C3A;
-  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
-}
-
-.quick-nav a:hover {
-  background-color: #D5F0DC;
-  color: #1F5C3A;
-}
-
-/* ---------- Photo banners (background images) ---------- */
-/* Put your photos in a folder called images. The colour shows until the photo loads. */
-.hero { background-color: #A9C9B1; background-image: url("https://www.lpu.in/lpu-assets/images/virtual-background/hd/lpu-campus-18.jpg"); background-size: cover; padding: 40px 5%; }
-.band { background-color: #A9C9B1; background-image: url("https://www.lpu.in/images/homepage/campus-experience/360degree-view.webp"); background-size: cover; padding: 30px 5%; }
-.textbox { background-color: #1F5C3A; color: white; padding: 20px; border-radius: 16px; width: 90%; }
-.textbox h1, .textbox h2 { margin: 0 0 8px 0; color: white; }
-.textbox p { margin: 0; line-height: 1.5; }
-.award { background-color: #FDE9B8; color: #7A3E06; font-weight: bold; padding: 4px 12px; border-radius: 20px; }
-
-/* ---------- Dashboard numbers ---------- */
-.stats { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
-.stat { width: 200px; padding: 16px; background-color: white; border: 2px solid #C9DBCF; border-radius: 14px; transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out; }
-.stat:hover { background-color: #D5F0DC; border-color: #1F5C3A; }
-.stat b { display: block; font-size: 32px; color: #1F5C3A; }
-
-/* ---------- Panels and form fields ---------- */
-section { background-color: white; border: 1px solid #C9DBCF; border-radius: 16px; padding: 24px; margin: 24px 0; }
-h2 { margin-top: 0; color: #1F5C3A; }
-label { font-weight: bold; }
-input, select, textarea { width: 100%; padding: 10px; border: 1px solid #7C9A87; border-radius: 8px; font-size: 16px; margin: 6px 0 14px 0; transition: border-color 0.3s ease-in-out; }
-input:focus, select:focus, textarea:focus { border: 2px solid #1F5C3A; }
-input[type=radio] { width: auto; margin: 0 10px 0 0; }
-.row { display: flex; flex-wrap: wrap; gap: 16px; }
-.field { width: 180px; }
-.issues { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 14px 0; }
-.issue { display: flex; align-items: center; width: 220px; padding: 12px; border: 2px solid #7C9A87; border-radius: 10px; transition: background-color 0.3s ease-in-out; }
-.issue:hover { background-color: #EAF5EC; }
-.issue label { font-weight: normal; }
-
-/* ---------- Priority badges ---------- */
-.badge { padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; }
-.High { background-color: #9B1C1C; color: white; }
-.Medium { background-color: #FDE9B8; color: #7A3E06; }
-.Normal { background-color: #D5F0DC; color: #17502E; }
-
-/* ---------- Buttons and messages ---------- */
-button { background-color: #1F5C3A; color: white; border: none; border-radius: 10px; padding: 12px 24px; font-size: 16px; font-weight: bold; transition: background-color 0.3s ease-in-out; }
-button:hover { background-color: #123D26; }
-button.done, button.done:hover { background-color: #D5F0DC; color: #17502E; }
-.error { color: #9B1C1C; font-weight: bold; }
-.ok { color: #17502E; font-weight: bold; }
-
-/* ---------- Chart, reports and idea cards ---------- */
-.barRow { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
-.barRow span { width: 130px; }
-.track { flex-grow: 1; height: 16px; background-color: #E3EDE6; border-radius: 8px; }
-.fill { height: 16px; border-radius: 8px; }
-.report { border-bottom: 1px solid #C9DBCF; padding: 10px 0; line-height: 1.6; }
-.cards { display: flex; flex-wrap: wrap; gap: 16px; }
-.card { width: 300px; padding: 16px; background-color: #F8FBF7; border: 2px solid #C9DBCF; border-radius: 14px; transition: border-color 0.3s ease-in-out, background-color 0.3s ease-in-out; }
-.card:hover { border-color: #1F5C3A; background-color: #EAF5EC; }
-.card h3 { margin: 10px 0 6px 0; }
-.card p { margin: 0 0 12px 0; line-height: 1.5; }
-.theme { background-color: #D5F0DC; color: #17502E; padding: 3px 10px; border-radius: 20px; font-size: 13px; font-weight: bold; }
-
-/* ---------- Gallery and video ---------- */
-.gallery { display: flex; flex-wrap: wrap; gap: 16px; }
-figure { margin: 0; width: 300px; padding: 8px; background-color: #F8FBF7; border: 2px solid #C9DBCF; border-radius: 14px; transition: border-color 0.3s ease-in-out, background-color 0.3s ease-in-out; }
-figure:hover { border-color: #1F5C3A; background-color: #EAF5EC; }
-figure img { border-radius: 8px; background-color: #D5E3DA; }
-figcaption { padding: 8px 4px 0 4px; font-weight: bold; }
-video { width: 100%; margin-top: 16px; border-radius: 12px; background-color: #14281D; }
-</style>
-</head>
-
-<body>
-<!-- Banner with a college photo behind it (images/campus-bg.jpg) -->
-<header class="hero">
-  <div class="textbox">
-    <h1>College Clean Campus and Green Audit Dashboard</h1>
-    <p>Report a problem, share a green idea and watch our campus get cleaner.</p>
-    <!-- Replace the text above with the exact ranking and year -->
-  </div>
-</header>
-
-<main>
-
-  <!-- PART 1: Quick cleanliness report -->
-    <!-- Put your animated achievement image right here! -->
-  <div class="award-box">
-    <img src="awards.jpeg" alt="LPU Sustainability Achievements 2026" class="award-photo">
-  </div>
-  <!-- Compact Jump-Links Strip -->
-  <nav class="quick-nav">
-    <a href="#report">Report an issue</a>
-    <a href="#ideas">Green ideas</a>
-  </nav>
-
-  <section id = "report">
-    <h2>Quick cleanliness report</h2>
-    <p>Spot a problem on campus? Report it in under a minute.</p>
-
-    <div class="row">
-      <div class="field">
-        <label for="block">Block</label>
-        <select id="block">
-          <option value="">--Choose block--</option>
-          <option value="Block 25">Block 25</option>
-          <option value="Block 26">Block 26</option>
-          <option value="Block 27">Block 27</option>
-          <option value="Block 28">Block 28</option>
-          <option value="Block 29">Block 29</option>
-          <option value="Block 30">Block 30</option>
-          <option value="Block 31">Block 31</option>
-          <option value="Block 32">Block 32</option>
-          <option value="Block 33">Block 33</option>
-          <option value="Block 34">Block 34</option>
-          <option value="Block 35">Block 35</option>
-          <option value="Block 36">Block 36</option>
-          <option value="Block 37">Block 37</option>
-          <option value="Block 38">Block 38</option>
-        </select>
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0;
+    }
+      
+      .quick-nav a {
+        background-color: #1F5C3A;
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+        padding: 8px 18px;
+        border-radius: 20px;
+        border: 2px solid #1F5C3A;
+        transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+      }
+      
+      .quick-nav a:hover {
+        background-color: #D5F0DC;
+        color: #1F5C3A;
+      }
+      
+      /* ---------- Photo banners (background images) ---------- */
+      /* Put your photos in a folder called images. The colour shows until the photo loads. */
+      .hero { background-color: #A9C9B1; background-image: url("https://www.lpu.in/lpu-assets/images/virtual-background/hd/lpu-campus-18.jpg"); background-size: cover; padding: 40px 5%; }
+      .band { background-color: #A9C9B1; background-image: url("https://www.lpu.in/images/homepage/campus-experience/360degree-view.webp"); background-size: cover; padding: 30px 5%; }
+      .textbox { background-color: #1F5C3A; color: white; padding: 20px; border-radius: 16px; width: 90%; }
+      .textbox h1, .textbox h2 { margin: 0 0 8px 0; color: white; }
+      .textbox p { margin: 0; line-height: 1.5; }
+      .award { background-color: #FDE9B8; color: #7A3E06; font-weight: bold; padding: 4px 12px; border-radius: 20px; }
+      
+      /* ---------- Dashboard numbers ---------- */
+      .stats { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+      .stat { width: 200px; padding: 16px; background-color: white; border: 2px solid #C9DBCF; border-radius: 14px; transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out; }
+      .stat:hover { background-color: #D5F0DC; border-color: #1F5C3A; }
+      .stat b { display: block; font-size: 32px; color: #1F5C3A; }
+      
+      /* ---------- Panels and form fields ---------- */
+      section { background-color: white; border: 1px solid #C9DBCF; border-radius: 16px; padding: 24px; margin: 24px 0; }
+      h2 { margin-top: 0; color: #1F5C3A; }
+      label { font-weight: bold; }
+      input, select, textarea { width: 100%; padding: 10px; border: 1px solid #7C9A87; border-radius: 8px; font-size: 16px; margin: 6px 0 14px 0; transition: border-color 0.3s ease-in-out; }
+      input:focus, select:focus, textarea:focus { border: 2px solid #1F5C3A; }
+      input[type=radio] { width: auto; margin: 0 10px 0 0; }
+      .row { display: flex; flex-wrap: wrap; gap: 16px; }
+      .field { width: 180px; }
+      .issues { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 14px 0; }
+      .issue { display: flex; align-items: center; width: 220px; padding: 12px; border: 2px solid #7C9A87; border-radius: 10px; transition: background-color 0.3s ease-in-out; }
+      .issue:hover { background-color: #EAF5EC; }
+      .issue label { font-weight: normal; }
+      
+      /* ---------- Priority badges ---------- */
+      .badge { padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+      .High { background-color: #9B1C1C; color: white; }
+      .Medium { background-color: #FDE9B8; color: #7A3E06; }
+      .Normal { background-color: #D5F0DC; color: #17502E; }
+      
+      /* ---------- Buttons and messages ---------- */
+      button { background-color: #1F5C3A; color: white; border: none; border-radius: 10px; padding: 12px 24px; font-size: 16px; font-weight: bold; transition: background-color 0.3s ease-in-out; }
+      button:hover { background-color: #123D26; }
+      button.done, button.done:hover { background-color: #D5F0DC; color: #17502E; }
+      .error { color: #9B1C1C; font-weight: bold; }
+      .ok { color: #17502E; font-weight: bold; }
+      
+      /* ---------- Chart, reports and idea cards ---------- */
+      .barRow { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+      .barRow span { width: 130px; }
+      .track { flex-grow: 1; height: 16px; background-color: #E3EDE6; border-radius: 8px; }
+      .fill { height: 16px; border-radius: 8px; }
+      .report { border-bottom: 1px solid #C9DBCF; padding: 10px 0; line-height: 1.6; }
+      .cards { display: flex; flex-wrap: wrap; gap: 16px; }
+      .card { width: 300px; padding: 16px; background-color: #F8FBF7; border: 2px solid #C9DBCF; border-radius: 14px; transition: border-color 0.3s ease-in-out, background-color 0.3s ease-in-out; }
+      .card:hover { border-color: #1F5C3A; background-color: #EAF5EC; }
+      .card h3 { margin: 10px 0 6px 0; }
+      .card p { margin: 0 0 12px 0; line-height: 1.5; }
+      .theme { background-color: #D5F0DC; color: #17502E; padding: 3px 10px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+      
+      /* ---------- Gallery and video ---------- */
+      .gallery { display: flex; flex-wrap: wrap; gap: 16px; }
+      figure { margin: 0; width: 300px; padding: 8px; background-color: #F8FBF7; border: 2px solid #C9DBCF; border-radius: 14px; transition: border-color 0.3s ease-in-out, background-color 0.3s ease-in-out; }
+      figure:hover { border-color: #1F5C3A; background-color: #EAF5EC; }
+      figure img { border-radius: 8px; background-color: #D5E3DA; }
+      figcaption { padding: 8px 4px 0 4px; font-weight: bold; }
+      video { width: 100%; margin-top: 16px; border-radius: 12px; background-color: #14281D; }
+    </style>
+  </head>
+  
+  <body>
+    <!-- Banner with a college photo behind it -->
+    <header class="hero">
+      <div class="textbox">
+        <h1>College Clean Campus and Green Audit Dashboard</h1>
+        <p>Report a problem, share a green idea and watch our campus get cleaner.</p>
+        <!-- Replace the text above with the exact ranking and year -->
       </div>
-      <div class="field">
-        <label for="floor">Floor</label>
-        <select id="floor">
-          <option value="">--Choose floor--</option>
-          <option value="Ground floor">Ground floor</option>
-          <option value="1st floor">1st floor</option>
-          <option value="2nd floor">2nd floor</option>
-          <option value="3rd floor">3rd floor</option>
-          <option value="4th floor">4th floor</option>
-          <option value="5th floor">5th floor</option>
-          <option value="6th floor">6th floor</option>
-        </select>
+    </header>
+    
+    <main>
+      <!-- PART 1: Quick cleanliness report -->
+      <!-- Put your animated achievement image right here! -->
+      <div class="award-box">
+        <img src="awards.jpeg" alt="LPU Sustainability Achievements 2026" class="award-photo">
       </div>
-      <div class="field">
-        <label for="area">Washroom or ground</label>
-        <select id="area">
-          <option value="">--Choose area--</option>
-          <option value="Washroom">Washroom</option>
-          <option value="Ground">Ground</option>
-        </select>
+      <!-- Compact Jump-Links Strip -->
+      <nav class="quick-nav">
+        <a href="#report">Report an issue</a>
+        <a href="#ideas">Green ideas</a>
+      </nav>
+      
+      <section id = "report">
+        <h2>Quick cleanliness report</h2>
+        <p>Spot a problem on campus? Report it in under a minute.</p>
+        
+        <div class="row">
+          <div class="field">
+            <label for="block">Block</label>
+            <select id="block">
+              <option value="">--Choose block--</option>
+              <option value="Block 25">Block 25</option>
+              <option value="Block 26">Block 26</option>
+              <option value="Block 27">Block 27</option>
+              <option value="Block 28">Block 28</option>
+              <option value="Block 29">Block 29</option>
+              <option value="Block 30">Block 30</option>
+              <option value="Block 31">Block 31</option>
+              <option value="Block 32">Block 32</option>
+              <option value="Block 33">Block 33</option>
+              <option value="Block 34">Block 34</option>
+              <option value="Block 35">Block 35</option>
+              <option value="Block 36">Block 36</option>
+              <option value="Block 37">Block 37</option>
+              <option value="Block 38">Block 38</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="floor">Floor</label>
+            <select id="floor">
+              <option value="">--Choose floor--</option>
+              <option value="Ground floor">Ground floor</option>
+              <option value="1st floor">1st floor</option>
+              <option value="2nd floor">2nd floor</option>
+              <option value="3rd floor">3rd floor</option>
+              <option value="4th floor">4th floor</option>
+              <option value="5th floor">5th floor</option>
+              <option value="6th floor">6th floor</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="area">Washroom or ground</label>
+            <select id="area">
+              <option value="">--Choose area--</option>
+              <option value="Washroom">Washroom</option>
+              <option value="Ground">Ground</option>
+            </select>
+          </div>
+        </div>
+        
+        <p><b>Issue category</b></p>
+        <div class="issues">
+          <div class="issue"><input type="radio" id="i1" name="issue" onclick="chooseIssue('Garbage Overflow')"><label for="i1">Garbage Overflow</label></div>
+          <div class="issue"><input type="radio" id="i2" name="issue" onclick="chooseIssue('Water Leak')"><label for="i2">Water Leak</label></div>
+          <div class="issue"><input type="radio" id="i3" name="issue" onclick="chooseIssue('Dirty Washroom')"><label for="i3">Dirty Washroom</label></div>
+          <div class="issue"><input type="radio" id="i4" name="issue" onclick="chooseIssue('Lights Left On')"><label for="i4">Lights Left On</label></div>
+        </div>
+        
+        <p id="priorityBox">Choose an issue to see its housekeeping priority.</p>
+        
+        <label for="note">Extra details (optional)</label>
+        <textarea id="note" rows="3" placeholder="Example: the tap is leaking near the third sink"></textarea>
+        
+        <label for="photo">Photo evidence (optional)</label>
+        <input type="file" id="photo" onchange="photoChosen()">
+        <p id="photoMsg"></p>
+        
+        <button onclick="submitReport()">Send report</button>
+        <p id="reportMsg"></p>
+      </section>
+      
+      <!-- Report overview: chart and recent reports -->
+      <section>
+        <h2>Report overview</h2>
+        <div id="chart"></div>
+        <h3>Recent reports</h3>
+        <div id="reportList"></div>
+      </section>
+      
+      <!-- Report overview: chart and recent reports -->
+      <section>
+        <h2>Report overview</h2>
+        <div id="chart"></div>
+        <h3>Recent reports</h3>
+        <div id="reportList"></div>
+      </section>
+      <!-- Reports summary (placed right before Green campus ideas) -->
+      <div class="stats">
+        <div class="stat"><b id="statReports">0</b>Reports sent</div>
+        <div class="stat"><b id="statHigh">0</b>High priority</div>
       </div>
-    </div>
-
-    <p><b>Issue category</b></p>
-    <div class="issues">
-      <div class="issue"><input type="radio" id="i1" name="issue" onclick="chooseIssue('Garbage Overflow')"><label for="i1">Garbage Overflow</label></div>
-      <div class="issue"><input type="radio" id="i2" name="issue" onclick="chooseIssue('Water Leak')"><label for="i2">Water Leak</label></div>
-      <div class="issue"><input type="radio" id="i3" name="issue" onclick="chooseIssue('Dirty Washroom')"><label for="i3">Dirty Washroom</label></div>
-      <div class="issue"><input type="radio" id="i4" name="issue" onclick="chooseIssue('Lights Left On')"><label for="i4">Lights Left On</label></div>
-    </div>
-
-    <p id="priorityBox">Choose an issue to see its housekeeping priority.</p>
-
-    <label for="note">Extra details (optional)</label>
-    <textarea id="note" rows="3" placeholder="Example: the tap is leaking near the third sink"></textarea>
-
-    <label for="photo">Photo evidence (optional)</label>
-    <input type="file" id="photo" onchange="photoChosen()">
-    <p id="photoMsg"></p>
-
-    <button onclick="submitReport()">Send report</button>
-    <p id="reportMsg"></p>
-  </section>
-
-  <!-- Report overview: chart and recent reports -->
-  <section>
-    <h2>Report overview</h2>
-    <div id="chart"></div>
-    <h3>Recent reports</h3>
-    <div id="reportList"></div>
-  </section>
-
-  <!-- Report overview: chart and recent reports -->
-  <section>
-    <h2>Report overview</h2>
-    <div id="chart"></div>
-    <h3>Recent reports</h3>
-    <div id="reportList"></div>
-  </section>
-
-  <!-- Reports summary (placed right before Green campus ideas) -->
-  <div class="stats">
-    <div class="stat"><b id="statReports">0</b>Reports sent</div>
-    <div class="stat"><b id="statHigh">0</b>High priority</div>
-  </div>
-
-  <!-- PART 2: Green campus ideas board -->
-  <section id = "ideas">
+      
+      <!-- PART 2: Green campus ideas board -->
+      <section id = "ideas">
     <h2>Green campus ideas</h2>
     <p>Share an eco-friendly idea and upvote the ones you want to see on campus.</p>
 
